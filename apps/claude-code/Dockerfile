@@ -15,13 +15,13 @@ RUN \
     && apt-get install -y --no-install-recommends \
         bash \
         ca-certificates \
+        catatonit \
         curl \
         git \
         jq \
         openssh-client \
         passwd \
         ripgrep \
-        tini \
         tzdata \
     && rm -rf /var/lib/apt/lists/* \
     && npm install -g "@anthropic-ai/claude-code@${VERSION}" \
@@ -37,6 +37,6 @@ USER claude
 WORKDIR /workspace
 VOLUME ["/workspace"]
 
-ENTRYPOINT ["/usr/bin/tini", "--", "/entrypoint.sh"]
+ENTRYPOINT ["/usr/bin/catatonit", "--", "/entrypoint.sh"]
 
 LABEL org.opencontainers.image.source="https://github.com/anthropics/claude-code"

@@ -40,6 +40,7 @@ RUN \
         bash \
         bc \
         ca-certificates \
+        catatonit \
         curl \
         git \
         gnupg \
@@ -50,7 +51,6 @@ RUN \
         passwd \
         procps \
         ripgrep \
-        tini \
         tzdata \
         uuid-runtime \
     && npm install -g "@openai/codex@${VERSION}" \
@@ -107,6 +107,6 @@ WORKDIR /workspace
 
 VOLUME ["/workspace"]
 
-ENTRYPOINT ["/usr/bin/tini", "--", "/entrypoint.sh"]
+ENTRYPOINT ["/usr/bin/catatonit", "--", "/entrypoint.sh"]
 
 LABEL org.opencontainers.image.source="https://github.com/openai/codex"
