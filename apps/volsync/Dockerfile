@@ -39,6 +39,8 @@ COPY --from=docker.io/rclone/rclone:1.68.2 /usr/local/bin/rclone /usr/local/bin/
 COPY --from=docker.io/restic/restic:0.17.3 /usr/bin/restic /usr/local/bin/restic
 COPY --from=volsync /go/bin/volsync /manager
 
+USER nobody:nogroup
+
 ENTRYPOINT ["/bin/bash"]
 
 LABEL org.opencontainers.image.source="https://github.com/backube/volsync"
