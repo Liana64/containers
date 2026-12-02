@@ -35,7 +35,7 @@ def process_metadata(apps_dir):
             continue # Skip if metadata couldn't be loaded
 
         with open(os.path.join(subdir, "Dockerfile"), "r") as f:
-            landlocked = 'ENTRYPOINT ["/landrun"' in f.read()
+            landlocked = any(line.startswith("ENTRYPOINT") and '"/landrun"' in line for line in f)
 
         # Iterate through the channels and build image metadata
         for channel in meta.get("channels", []):
