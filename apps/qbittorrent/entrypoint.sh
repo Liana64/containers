@@ -39,5 +39,9 @@ if [[ ! -f "${LOG_FILE}" ]]; then
     ln -sf /proc/self/fd/1 "${LOG_FILE}"
 fi
 
-# Execute qBittorrent
-exec /app/qbittorrent-nox "$@"
+rw=/config,/media,/tmp,/dev/null
+[[ "$(readlink /proc/$$/fd/1)" == pipe:* ]] || rw+=,/proc/self/fd/1
+
+exec /landrun --best-effort --log-level=info --env='*' --ignore-missing --unrestricted-network \
+    --rox=/bin,/usr,/lib,/app --ro=/etc,/proc,/sys/fs/cgroup,/dev/urandom --rw="${rw}" \
+    -- /app/qbittorrent-nox "$@"

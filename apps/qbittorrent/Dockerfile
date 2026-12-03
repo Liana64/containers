@@ -65,7 +65,6 @@ USER nobody:nogroup
 WORKDIR /config
 VOLUME ["/config"]
 
-# bittorrent peers listen on arbitrary ports
-ENTRYPOINT ["/usr/bin/catatonit", "--", "/landrun", "--best-effort", "--log-level=info", "--env=*", "--ignore-missing", "--unrestricted-network", "--rox=/bin,/usr,/lib,/app,/entrypoint.sh", "--ro=/etc,/proc,/sys/fs/cgroup,/dev/urandom", "--rw=/config,/media,/tmp,/dev/null,/proc/self/fd/1", "--", "/entrypoint.sh"]
+ENTRYPOINT ["/usr/bin/catatonit", "--", "/entrypoint.sh"]
 
 LABEL org.opencontainers.image.source="https://github.com/qbittorrent/qBittorrent"

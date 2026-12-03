@@ -6,8 +6,11 @@ ARG CHANNEL
 
 USER root
 
-#hadolint ignore=DL3018
-RUN apk add --no-cache catatonit
+#hadolint ignore=DL3008
+RUN \
+    apt-get update \
+    && apt-get install -y --no-install-recommends catatonit \
+    && rm -rf /var/lib/apt/lists/*
 
 USER cryptpad
 
