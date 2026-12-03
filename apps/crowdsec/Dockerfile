@@ -27,10 +27,11 @@ RUN \
     && chmod -R a+rX /etc/crowdsec /var/lib/crowdsec
 
 COPY ./apps/crowdsec/entrypoint.sh /entrypoint.sh
+COPY --from=ghcr.io/liana64/landrun:0.1.17@sha256:bad5500bd0e4e1e2e9b85a3691a86ddae2b687f3cf178c557b5d92fe4b986348 /landrun /landrun
 
 USER nobody:nogroup
 
-ENTRYPOINT ["/usr/bin/catatonit", "--", "/entrypoint.sh"]
+ENTRYPOINT ["/usr/bin/catatonit", "--", "/landrun", "--best-effort", "--log-level=info", "--env=*", "--ignore-missing", "--rox=/bin,/usr,/lib,/entrypoint.sh", "--ro=/etc,/proc,/sys/fs/cgroup,/var/lib/crowdsec,/dev/urandom", "--rw=/var/lib/crowdsec/db,/tmp,/dev/null", "--unrestricted-network", "--unix=/tmp", "--", "/entrypoint.sh"]
 CMD []
 
 LABEL org.opencontainers.image.source="https://github.com/crowdsecurity/crowdsec"
