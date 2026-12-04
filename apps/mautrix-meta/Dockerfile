@@ -34,7 +34,7 @@ USER mautrix:mautrix
 
 RUN ./build.sh
 
-FROM docker.io/library/alpine:3.23
+FROM docker.io/library/alpine:3.25
 
 ARG TARGETPLATFORM
 ARG VERSION
