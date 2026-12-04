@@ -1,5 +1,5 @@
 ARG VERSION
-FROM docker.io/library/alpine:3.24
+FROM docker.io/library/alpine:3.25
 
 ARG TARGETPLATFORM
 ARG VERSION
