@@ -5,7 +5,7 @@ ARG VERSION
 ARG CHANNEL
 
 # renovate: datasource=github-releases depName=ajeetdsouza/zoxide
-ARG ZOXIDE_VERSION=0.10.0
+ARG ZOXIDE_VERSION=0.11.0
 # renovate: datasource=github-releases depName=sharkdp/bat
 ARG BAT_VERSION=0.26.1
 # renovate: datasource=github-releases depName=sharkdp/fd
