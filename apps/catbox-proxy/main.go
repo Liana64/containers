@@ -18,6 +18,7 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"time"
 )
@@ -44,8 +45,8 @@ func (e *apiError) Error() string { return e.msg }
 
 var (
 	errPin       = &apiError{http.StatusBadGateway, "cert_pin_mismatch", "peer certificate mismatch or expired"}
-	errBusy      = &apiError{http.StatusServiceUnavailable, "catbox_busy", "catbox is busy (TV or gaming active)"}
-	errPreempted = &apiError{http.StatusServiceUnavailable, "catbox_preempted", "catbox inference preempted (TV or gaming started)"}
+	errBusy      = &apiError{http.StatusServiceUnavailable, "catbox_busy", "catbox is busy"}
+	errPreempted = &apiError{http.StatusServiceUnavailable, "catbox_preempted", "catbox inference was preempted"}
 )
 
 type flight struct {
@@ -55,7 +56,9 @@ type flight struct {
 
 type server struct {
 	base        string
+	key         string
 	catbox      *http.Client
+	models      atomic.Pointer[[]byte]
 	wol         func(context.Context) error
 	wakeTimeout time.Duration
 	lastWol     time.Time
@@ -146,19 +149,38 @@ func terminal(err error) error {
 	return nil
 }
 
-func (s *server) healthy() error {
+func (s *server) get(path string) (int, []byte, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
-	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, s.base+"/health", nil)
+	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, s.base+path, nil)
+	req.Header.Set("Authorization", "Bearer "+s.key)
 	res, err := s.catbox.Do(req)
 	if err != nil {
-		return err
+		return 0, nil, err
 	}
-	res.Body.Close()
-	if res.StatusCode != http.StatusOK {
-		return fmt.Errorf("health status %d", res.StatusCode)
+	defer res.Body.Close()
+	b, err := io.ReadAll(io.LimitReader(res.Body, 1<<20))
+	return res.StatusCode, b, err
+}
+
+func (s *server) healthy() error {
+	status, _, err := s.get("/health")
+	if err == nil && status != http.StatusOK {
+		err = fmt.Errorf("health status %d", status)
 	}
-	return nil
+	return err
+}
+
+func (s *server) refresh() {
+	status, b, err := s.get("/v1/models")
+	var list struct {
+		Data []json.RawMessage `json:"data"`
+	}
+	if err == nil && status == http.StatusOK && json.Unmarshal(b, &list) == nil && len(list.Data) > 0 {
+		s.models.Store(&b)
+		return
+	}
+	log.Printf("models refresh ignored: status=%d models=%d err=%v", status, len(list.Data), err)
 }
 
 func (s *server) wake() error {
@@ -198,6 +220,9 @@ func (s *server) awake(ctx context.Context) error {
 		s.flight = f
 		go func() {
 			f.err = s.wake()
+			if f.err == nil {
+				go s.refresh()
+			}
 			s.mu.Lock()
 			s.flight = nil
 			s.mu.Unlock()
@@ -239,16 +264,19 @@ func main() {
 	target := &url.URL{Scheme: "https", Host: net.JoinHostPort(host, port)}
 	s := &server{
 		base:        target.String(),
+		key:         key,
 		catbox:      &http.Client{Transport: transport},
 		wol:         wol(opnsense, env("CATBOX_WOL_KEY", ""), env("CATBOX_WOL_SECRET", ""), env("CATBOX_WOL_UUID", "")),
 		wakeTimeout: wakeTimeout,
 	}
 
 	var models []map[string]any
-	for _, id := range strings.FieldsFunc(env("MODELS", "gemma-4-26b-a4b"), func(r rune) bool { return r == ',' || r == ' ' }) {
+	for _, id := range strings.FieldsFunc(env("MODELS", ""), func(r rune) bool { return r == ',' || r == ' ' }) {
 		models = append(models, map[string]any{"id": id, "object": "model", "created": 1767225600, "owned_by": "catbox"})
 	}
-	list, _ := json.Marshal(map[string]any{"object": "list", "data": models})
+	seed, _ := json.Marshal(map[string]any{"object": "list", "data": models})
+	s.models.Store(&seed)
+	go s.refresh()
 
 	proxy := &httputil.ReverseProxy{
 		Transport:     transport,
@@ -270,7 +298,7 @@ func main() {
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, "ok\n") })
 	listModels := func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		w.Write(list)
+		w.Write(*s.models.Load())
 	}
 	mux.HandleFunc("GET /v1/models", listModels)
 	mux.HandleFunc("GET /models", listModels)
