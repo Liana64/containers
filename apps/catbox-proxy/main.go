@@ -135,6 +135,23 @@ func wol(host, user, pass, uuid string) func(context.Context) error {
 	}
 }
 
+func magic(mac, addr string) func(context.Context) error {
+	hw, err := net.ParseMAC(mac)
+	if err != nil {
+		log.Fatal(err)
+	}
+	pkt := append(bytes.Repeat([]byte{0xff}, 6), bytes.Repeat(hw, 16)...)
+	return func(ctx context.Context) error {
+		c, err := (&net.Dialer{}).DialContext(ctx, "udp", addr)
+		if err != nil {
+			return err
+		}
+		defer c.Close()
+		_, err = c.Write(pkt)
+		return err
+	}
+}
+
 func reset(err error) bool {
 	return errors.Is(err, syscall.ECONNRESET) || errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF)
 }
@@ -192,7 +209,7 @@ func (s *server) wake() error {
 		return err
 	}
 	if time.Since(s.lastWol) >= 30*time.Second {
-		log.Print("waking catbox via OPNsense WoL")
+		log.Print("waking catbox")
 		if err := s.wol(context.Background()); err != nil {
 			return err
 		}
@@ -268,6 +285,9 @@ func main() {
 		catbox:      &http.Client{Transport: transport},
 		wol:         wol(opnsense, env("CATBOX_WOL_KEY", ""), env("CATBOX_WOL_SECRET", ""), env("CATBOX_WOL_UUID", "")),
 		wakeTimeout: wakeTimeout,
+	}
+	if mac := os.Getenv("CATBOX_MAC"); mac != "" {
+		s.wol = magic(mac, net.JoinHostPort(host, "9"))
 	}
 
 	var models []map[string]any
