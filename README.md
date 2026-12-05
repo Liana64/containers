@@ -32,20 +32,20 @@ Container | Channel | Image | Landlock
 [actions-runner](https://github.com/Liana64/pkgs/container/actions-runner) | stable | ghcr.io/Liana64/actions-runner | 
 [anubis](https://github.com/Liana64/pkgs/container/anubis) | stable | ghcr.io/Liana64/anubis | ✅
 [bazarr](https://github.com/Liana64/pkgs/container/bazarr) | stable | ghcr.io/Liana64/bazarr | 
+[catbox-proxy](https://github.com/Liana64/pkgs/container/catbox-proxy) | stable | ghcr.io/Liana64/catbox-proxy | 
 [claude-code](https://github.com/Liana64/pkgs/container/claude-code) | stable | ghcr.io/Liana64/claude-code | 
 [codex](https://github.com/Liana64/pkgs/container/codex) | stable | ghcr.io/Liana64/codex | 
 [continuwuity](https://github.com/Liana64/pkgs/container/continuwuity) | stable | ghcr.io/Liana64/continuwuity | ✅
-[crowdsec](https://github.com/Liana64/pkgs/container/crowdsec) | stable | ghcr.io/Liana64/crowdsec | 
-[cryptpad](https://github.com/Liana64/pkgs/container/cryptpad) | stable | ghcr.io/Liana64/cryptpad | 
+[crowdsec](https://github.com/Liana64/pkgs/container/crowdsec) | stable | ghcr.io/Liana64/crowdsec | ✅
+[cryptpad](https://github.com/Liana64/pkgs/container/cryptpad) | stable | ghcr.io/Liana64/cryptpad | ✅
 [goflow2](https://github.com/Liana64/pkgs/container/goflow2) | stable | ghcr.io/Liana64/goflow2 | ✅
 [home-assistant](https://github.com/Liana64/pkgs/container/home-assistant) | stable | ghcr.io/Liana64/home-assistant | 
 [http-https-echo](https://github.com/Liana64/pkgs/container/http-https-echo) | stable | ghcr.io/Liana64/http-https-echo | ✅
 [immich-public-proxy](https://github.com/Liana64/pkgs/container/immich-public-proxy) | stable | ghcr.io/Liana64/immich-public-proxy | ✅
-[jbops](https://github.com/Liana64/pkgs/container/jbops) | stable | ghcr.io/Liana64/jbops | 
 [landrun](https://github.com/Liana64/pkgs/container/landrun) | stable | ghcr.io/Liana64/landrun | 
-[lidarr](https://github.com/Liana64/pkgs/container/lidarr) | master | ghcr.io/Liana64/lidarr | 
-[lidarr-develop](https://github.com/Liana64/pkgs/container/lidarr-develop) | develop | ghcr.io/Liana64/lidarr-develop | 
-[lidarr-nightly](https://github.com/Liana64/pkgs/container/lidarr-nightly) | nightly | ghcr.io/Liana64/lidarr-nightly | 
+[lidarr](https://github.com/Liana64/pkgs/container/lidarr) | master | ghcr.io/Liana64/lidarr | ✅
+[lidarr-develop](https://github.com/Liana64/pkgs/container/lidarr-develop) | develop | ghcr.io/Liana64/lidarr-develop | ✅
+[lidarr-nightly](https://github.com/Liana64/pkgs/container/lidarr-nightly) | nightly | ghcr.io/Liana64/lidarr-nightly | ✅
 [mataroa](https://github.com/Liana64/pkgs/container/mataroa) | stable | ghcr.io/Liana64/mataroa | 
 [mautrix-discord](https://github.com/Liana64/pkgs/container/mautrix-discord) | stable | ghcr.io/Liana64/mautrix-discord | 
 [mautrix-linkedin](https://github.com/Liana64/pkgs/container/mautrix-linkedin) | stable | ghcr.io/Liana64/mautrix-linkedin | 
@@ -53,28 +53,25 @@ Container | Channel | Image | Landlock
 [mautrix-signal](https://github.com/Liana64/pkgs/container/mautrix-signal) | stable | ghcr.io/Liana64/mautrix-signal | 
 [mautrix-twitter](https://github.com/Liana64/pkgs/container/mautrix-twitter) | stable | ghcr.io/Liana64/mautrix-twitter | 
 [mysql-init](https://github.com/Liana64/pkgs/container/mysql-init) | stable | ghcr.io/Liana64/mysql-init | 
-[ntfy](https://github.com/Liana64/pkgs/container/ntfy) | stable | ghcr.io/Liana64/ntfy | 
+[ntfy](https://github.com/Liana64/pkgs/container/ntfy) | stable | ghcr.io/Liana64/ntfy | ✅
 [opengist](https://github.com/Liana64/pkgs/container/opengist) | stable | ghcr.io/Liana64/opengist | ✅
 [picoclaw](https://github.com/Liana64/pkgs/container/picoclaw) | stable | ghcr.io/Liana64/picoclaw | 
-[plex](https://github.com/Liana64/pkgs/container/plex) | stable | ghcr.io/Liana64/plex | 
-[plex-beta](https://github.com/Liana64/pkgs/container/plex-beta) | beta | ghcr.io/Liana64/plex-beta | 
 [postgres-init](https://github.com/Liana64/pkgs/container/postgres-init) | stable | ghcr.io/Liana64/postgres-init | 
-[prowlarr](https://github.com/Liana64/pkgs/container/prowlarr) | master | ghcr.io/Liana64/prowlarr | 
-[prowlarr-develop](https://github.com/Liana64/pkgs/container/prowlarr-develop) | develop | ghcr.io/Liana64/prowlarr-develop | 
-[prowlarr-nightly](https://github.com/Liana64/pkgs/container/prowlarr-nightly) | nightly | ghcr.io/Liana64/prowlarr-nightly | 
-[qbittorrent](https://github.com/Liana64/pkgs/container/qbittorrent) | stable | ghcr.io/Liana64/qbittorrent | 
-[qbittorrent-beta](https://github.com/Liana64/pkgs/container/qbittorrent-beta) | beta | ghcr.io/Liana64/qbittorrent-beta | 
-[radarr](https://github.com/Liana64/pkgs/container/radarr) | master | ghcr.io/Liana64/radarr | 
-[radarr-develop](https://github.com/Liana64/pkgs/container/radarr-develop) | develop | ghcr.io/Liana64/radarr-develop | 
-[radarr-nightly](https://github.com/Liana64/pkgs/container/radarr-nightly) | nightly | ghcr.io/Liana64/radarr-nightly | 
+[prowlarr](https://github.com/Liana64/pkgs/container/prowlarr) | master | ghcr.io/Liana64/prowlarr | ✅
+[prowlarr-develop](https://github.com/Liana64/pkgs/container/prowlarr-develop) | develop | ghcr.io/Liana64/prowlarr-develop | ✅
+[prowlarr-nightly](https://github.com/Liana64/pkgs/container/prowlarr-nightly) | nightly | ghcr.io/Liana64/prowlarr-nightly | ✅
+[qbittorrent](https://github.com/Liana64/pkgs/container/qbittorrent) | stable | ghcr.io/Liana64/qbittorrent | ✅
+[qbittorrent-beta](https://github.com/Liana64/pkgs/container/qbittorrent-beta) | beta | ghcr.io/Liana64/qbittorrent-beta | ✅
+[radarr](https://github.com/Liana64/pkgs/container/radarr) | master | ghcr.io/Liana64/radarr | ✅
+[radarr-develop](https://github.com/Liana64/pkgs/container/radarr-develop) | develop | ghcr.io/Liana64/radarr-develop | ✅
+[radarr-nightly](https://github.com/Liana64/pkgs/container/radarr-nightly) | nightly | ghcr.io/Liana64/radarr-nightly | ✅
 [sabnzbd](https://github.com/Liana64/pkgs/container/sabnzbd) | stable | ghcr.io/Liana64/sabnzbd | 
 [sec-tools](https://github.com/Liana64/pkgs/container/sec-tools) | stable | ghcr.io/Liana64/sec-tools | 
 [seerr](https://github.com/Liana64/pkgs/container/seerr) | stable | ghcr.io/Liana64/seerr | ✅
-[sonarr](https://github.com/Liana64/pkgs/container/sonarr) | main | ghcr.io/Liana64/sonarr | 
-[sonarr-develop](https://github.com/Liana64/pkgs/container/sonarr-develop) | develop | ghcr.io/Liana64/sonarr-develop | 
-[tautulli](https://github.com/Liana64/pkgs/container/tautulli) | master | ghcr.io/Liana64/tautulli | 
+[slskd](https://github.com/Liana64/pkgs/container/slskd) | stable | ghcr.io/Liana64/slskd | ✅
+[sonarr](https://github.com/Liana64/pkgs/container/sonarr) | main | ghcr.io/Liana64/sonarr | ✅
+[sonarr-develop](https://github.com/Liana64/pkgs/container/sonarr-develop) | develop | ghcr.io/Liana64/sonarr-develop | ✅
 [traefik-crowdsec-bouncer](https://github.com/Liana64/pkgs/container/traefik-crowdsec-bouncer) | stable | ghcr.io/Liana64/traefik-crowdsec-bouncer | 
-[unique-turker-2](https://github.com/Liana64/pkgs/container/unique-turker-2) | stable | ghcr.io/Liana64/unique-turker-2 | 
 [volsync](https://github.com/Liana64/pkgs/container/volsync) | stable | ghcr.io/Liana64/volsync | 
 [writefreely](https://github.com/Liana64/pkgs/container/writefreely) | stable | ghcr.io/Liana64/writefreely | 
 
