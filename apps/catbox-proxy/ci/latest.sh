@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 
-printf "%s" "0.1.0"
+printf "%s" "0.2.0"

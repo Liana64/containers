@@ -274,6 +274,9 @@ func main() {
 	for _, id := range strings.FieldsFunc(env("MODELS", ""), func(r rune) bool { return r == ',' || r == ' ' }) {
 		models = append(models, map[string]any{"id": id, "object": "model", "created": 1767225600, "owned_by": "catbox"})
 	}
+	if len(models) == 0 {
+		log.Fatal("MODELS lists no model ids")
+	}
 	seed, _ := json.Marshal(map[string]any{"object": "list", "data": models})
 	s.models.Store(&seed)
 	go s.refresh()
