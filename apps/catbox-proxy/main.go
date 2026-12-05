@@ -115,26 +115,6 @@ func pinned(path string) *http.Transport {
 	}
 }
 
-func wol(host, user, pass, uuid string) func(context.Context) error {
-	c := &http.Client{Transport: pinned("/certs/opnsense.crt"), Timeout: 5 * time.Second}
-	body, _ := json.Marshal(map[string]string{"uuid": uuid})
-	return func(ctx context.Context) error {
-		req, _ := http.NewRequestWithContext(ctx, http.MethodPost, "https://"+host+"/api/wol/wol/set", bytes.NewReader(body))
-		req.SetBasicAuth(user, pass)
-		req.Header.Set("Content-Type", "application/json")
-		res, err := c.Do(req)
-		if err != nil {
-			return err
-		}
-		defer res.Body.Close()
-		if res.StatusCode/100 != 2 {
-			msg, _ := io.ReadAll(io.LimitReader(res.Body, 200))
-			return fmt.Errorf("OPNsense WoL HTTP %d: %s", res.StatusCode, msg)
-		}
-		return nil
-	}
-}
-
 func magic(mac, addr string) func(context.Context) error {
 	hw, err := net.ParseMAC(mac)
 	if err != nil {
@@ -276,18 +256,14 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	opnsense := env("OPNSENSE_HOST", "")
 	transport := pinned("/certs/catbox.crt")
 	target := &url.URL{Scheme: "https", Host: net.JoinHostPort(host, port)}
 	s := &server{
 		base:        target.String(),
 		key:         key,
 		catbox:      &http.Client{Transport: transport},
-		wol:         wol(opnsense, env("CATBOX_WOL_KEY", ""), env("CATBOX_WOL_SECRET", ""), env("CATBOX_WOL_UUID", "")),
+		wol:         magic(env("CATBOX_MAC", ""), net.JoinHostPort(host, "9")),
 		wakeTimeout: wakeTimeout,
-	}
-	if mac := os.Getenv("CATBOX_MAC"); mac != "" {
-		s.wol = magic(mac, net.JoinHostPort(host, "9"))
 	}
 
 	var models []map[string]any
@@ -339,6 +315,6 @@ func main() {
 	})
 
 	addr := ":" + env("PORT", "8080")
-	log.Printf("catbox-proxy listening on %s -> %s (WoL via %s)", addr, target, opnsense)
+	log.Printf("catbox-proxy listening on %s -> %s", addr, target)
 	log.Fatal((&http.Server{Addr: addr, Handler: mux, ReadHeaderTimeout: 10 * time.Second}).ListenAndServe())
 }
